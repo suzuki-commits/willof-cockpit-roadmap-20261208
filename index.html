@@ -1,0 +1,2168 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>AI経営コックピット 導入の進め方｜株式会社コミクス</title>
+    <style>
+      :root {
+        --blue: #0068b6;
+        --blue-d: #004f8c;
+        --blue-w: #eaf3fb;
+        --blue-ww: #f4f9fd;
+        --red: #fb4113;
+        --red-w: #fff1ec;
+        --ink: #221714;
+        --sub: #58524f;
+        --line: #dce3ea;
+        --bg: #f5f7fa;
+        --ok: #1e8e5a;
+        --ok-w: #e7f5ee;
+        --warn: #c98a00;
+        --warn-w: #fff6dd;
+        --ng: #d93a12;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP",
+          "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif;
+        font-size: 17px;
+        line-height: 1.85;
+        -webkit-text-size-adjust: 100%;
+        word-break: normal;
+        overflow-wrap: anywhere;
+      }
+      .wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      a {
+        color: var(--blue-d);
+      }
+      b,
+      strong {
+        font-weight: 700;
+      }
+
+      /* ヒーロー */
+      header.hero {
+        background: linear-gradient(
+          135deg,
+          #004c88 0%,
+          #0068b6 58%,
+          #1c82cb 100%
+        );
+        color: #fff;
+        padding: 36px 0 46px;
+      }
+      .hero .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        font-size: 17px;
+      }
+      .hero .brand i {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        background: var(--red);
+        border-radius: 2px;
+      }
+      .hero .to {
+        margin: 26px 0 4px;
+        font-size: 17px;
+        opacity: 0.96;
+      }
+      .hero h1 {
+        font-size: 42px;
+        line-height: 1.35;
+        margin: 6px 0 14px;
+        letter-spacing: 0.02em;
+      }
+      .hero h1 small {
+        display: block;
+        font-size: 23px;
+        font-weight: 500;
+        margin-top: 10px;
+        opacity: 0.96;
+      }
+      .hero .meta {
+        font-size: 17px;
+        margin: 0;
+        opacity: 0.92;
+      }
+
+      /* 目次 */
+      nav.toc {
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      nav.toc ol {
+        list-style: none;
+        margin: 0 auto;
+        padding: 10px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 18px;
+        font-size: 15px;
+        max-width: 1100px;
+      }
+      nav.toc a {
+        text-decoration: none;
+        color: var(--blue-d);
+        white-space: nowrap;
+      }
+      nav.toc a:hover {
+        text-decoration: underline;
+      }
+
+      /* 見出し・段落 */
+      section {
+        padding: 54px 0 6px;
+        scroll-margin-top: 56px;
+      }
+      h2 {
+        font-size: 30px;
+        line-height: 1.4;
+        margin: 0 0 10px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      h2 .no {
+        flex: none;
+        font-size: 16px;
+        color: #fff;
+        background: var(--blue);
+        border-radius: 6px;
+        padding: 3px 11px;
+        letter-spacing: 0.04em;
+      }
+      h3 {
+        font-size: 22px;
+        line-height: 1.5;
+        margin: 30px 0 12px;
+      }
+      .lead {
+        color: var(--sub);
+        margin: 0 0 24px;
+      }
+      p {
+        margin: 0 0 14px;
+      }
+      .note {
+        font-size: 16px;
+        color: var(--sub);
+      }
+      ul.dots {
+        margin: 0;
+        padding-left: 1.3em;
+      }
+      ul.dots li {
+        margin: 4px 0;
+      }
+
+      /* カード */
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 22px 24px;
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+      .grid3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .grid4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+      .gridimg {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 22px;
+        align-items: start;
+      }
+      .grid2 > *,
+      .grid3 > *,
+      .grid4 > *,
+      .gridimg > *,
+      .team > *,
+      .arch > *,
+      .steps > *,
+      .accept > * {
+        min-width: 0;
+      }
+      .tblwrap {
+        max-width: 100%;
+      }
+      .grid2.stack {
+        grid-template-columns: 1fr;
+      }
+      .tbl th,
+      .tbl td,
+      .gantt th,
+      .gantt td {
+        overflow-wrap: normal;
+      }
+
+      /* 要点 */
+      .intro {
+        background: #fff;
+        border-left: 6px solid var(--blue);
+        border-radius: 0 12px 12px 0;
+        padding: 20px 24px;
+        margin: 0 0 26px;
+      }
+      .point {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-top: 5px solid var(--blue);
+        border-radius: 12px;
+        padding: 18px 20px;
+      }
+      .point .k {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--blue);
+        letter-spacing: 0.06em;
+      }
+      .point .h {
+        font-size: 20px;
+        font-weight: 700;
+        margin: 4px 0 8px;
+        line-height: 1.45;
+      }
+      .point p {
+        margin: 0;
+      }
+      .point.red {
+        border-top-color: var(--red);
+      }
+      .point.red .k {
+        color: var(--red);
+      }
+
+      /* アジェンダ */
+      .agenda {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 0;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .agenda > div {
+        padding: 14px 14px 16px;
+        border-right: 1px solid var(--line);
+      }
+      .agenda > div:last-child {
+        border-right: none;
+      }
+      .agenda .t {
+        font-size: 15px;
+        color: var(--blue);
+        font-weight: 700;
+      }
+      .agenda .s {
+        font-weight: 700;
+        line-height: 1.5;
+        margin: 2px 0 4px;
+      }
+      .agenda .r {
+        font-size: 15px;
+        color: var(--sub);
+      }
+
+      /* タイムライン */
+      .timeline {
+        position: relative;
+        margin: 0;
+        padding: 0 0 0 26px;
+        list-style: none;
+      }
+      .timeline:before {
+        content: "";
+        position: absolute;
+        left: 8px;
+        top: 8px;
+        bottom: 8px;
+        width: 3px;
+        background: var(--blue-w);
+      }
+      .timeline li {
+        position: relative;
+        margin: 0 0 14px;
+      }
+      .timeline li:before {
+        content: "";
+        position: absolute;
+        left: -24px;
+        top: 9px;
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: #fff;
+        border: 3px solid var(--blue);
+      }
+      .timeline li.now:before {
+        background: var(--red);
+        border-color: var(--red);
+      }
+      .timeline .d {
+        font-weight: 700;
+        color: var(--blue-d);
+        margin-right: 10px;
+      }
+      .timeline li.now .d {
+        color: var(--red);
+      }
+
+      .callout {
+        background: var(--red-w);
+        border: 1px solid #ffd3c4;
+        border-radius: 12px;
+        padding: 18px 22px;
+        margin: 22px 0 0;
+      }
+      .callout b {
+        color: #b52d08;
+      }
+      .okbox {
+        background: var(--ok-w);
+        border: 1px solid #bfe3d0;
+        border-radius: 12px;
+        padding: 18px 22px;
+      }
+
+      /* 画面イメージ */
+      .screen {
+        background: #0e1a2b;
+        border-radius: 14px;
+        padding: 16px;
+        color: #e6edf5;
+        box-shadow: 0 10px 30px rgba(0, 40, 80, 0.18);
+      }
+      .screen .bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 2px 4px 12px;
+        border-bottom: 1px solid #22364f;
+        margin-bottom: 12px;
+      }
+      .screen .bar .ttl {
+        font-weight: 700;
+        font-size: 17px;
+      }
+      .screen .bar .asof {
+        font-size: 15px;
+        color: #9fb3c8;
+      }
+      .screen .body {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 12px;
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .tile {
+        background: #16283e;
+        border-radius: 8px;
+        padding: 8px 10px;
+        font-size: 15px;
+        line-height: 1.5;
+        border-left: 4px solid #2fae6e;
+      }
+      .tile.y {
+        border-left-color: #e9b10c;
+      }
+      .tile.r {
+        border-left-color: #ff5a2e;
+      }
+      .tile .n {
+        font-weight: 700;
+      }
+      .tile .v {
+        color: #b9c8d8;
+      }
+      .alerts {
+        background: #16283e;
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-size: 15px;
+        line-height: 1.6;
+      }
+      .alerts .ah {
+        font-weight: 700;
+        margin-bottom: 6px;
+        color: #ffb59e;
+      }
+      .alerts .ai {
+        border-top: 1px dashed #2c4563;
+        padding: 7px 0;
+      }
+      .alerts .src {
+        color: #8fa6bd;
+        font-size: 14px;
+      }
+      .cap {
+        font-size: 15px;
+        color: var(--sub);
+        margin: 10px 2px 0;
+      }
+      .layers {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 4px 28px;
+      }
+      .layers > * {
+        min-width: 0;
+      }
+      .layers > .note {
+        grid-column: 1 / -1;
+      }
+      .layer {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        margin: 0 0 14px;
+      }
+      .layer .num {
+        flex: none;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--blue);
+        color: #fff;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* ご懸念 */
+      .qa {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .qa .q {
+        background: var(--blue-ww);
+        border-bottom: 1px solid var(--line);
+        padding: 14px 20px;
+        font-weight: 700;
+        font-size: 19px;
+        line-height: 1.5;
+      }
+      .qa .q .tag {
+        display: inline-block;
+        font-size: 14px;
+        color: #fff;
+        background: var(--blue);
+        border-radius: 4px;
+        padding: 1px 8px;
+        margin-right: 8px;
+        vertical-align: 2px;
+      }
+      .qa .a {
+        padding: 14px 20px 6px;
+      }
+      .qa .a .lbl {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--blue-d);
+      }
+      .qa .proof {
+        margin: auto 20px 16px;
+        background: var(--ok-w);
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 16px;
+      }
+      .qa .proof .lbl {
+        font-weight: 700;
+        color: var(--ok);
+      }
+
+      /* 表 */
+      .tblwrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: #fff;
+      }
+      table.tbl {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 16.5px;
+        min-width: 720px;
+      }
+      .tbl th,
+      .tbl td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+        text-align: left;
+      }
+      .tbl thead th {
+        background: var(--blue);
+        color: #fff;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .tbl tbody tr:last-child td {
+        border-bottom: none;
+      }
+      .tbl tbody th {
+        background: var(--blue-ww);
+        white-space: nowrap;
+      }
+      .tbl .no {
+        color: var(--ng);
+        font-weight: 700;
+      }
+      .tbl .yes {
+        color: var(--ok);
+        font-weight: 700;
+      }
+      .tbl .opt {
+        color: var(--warn);
+        font-weight: 700;
+      }
+
+      /* セキュリティ3層 */
+      .sec3 .card {
+        border-top: 5px solid var(--blue);
+      }
+      .sec3 .card.ai {
+        border-top-color: var(--warn);
+      }
+      .sec3 .lbl {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--blue);
+        letter-spacing: 0.05em;
+      }
+      .sec3 .card.ai .lbl {
+        color: var(--warn);
+      }
+      .sec3 .big {
+        font-size: 21px;
+        font-weight: 700;
+        line-height: 1.5;
+        margin: 4px 0 8px;
+      }
+      .never li {
+        margin: 6px 0;
+      }
+      .never li::marker {
+        color: var(--red);
+      }
+
+      /* 構成図 */
+      .arch {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 18px;
+        align-items: stretch;
+      }
+      .zone {
+        border: 3px solid var(--blue);
+        border-radius: 14px;
+        background: #fff;
+        padding: 18px 18px 20px;
+        position: relative;
+      }
+      .zone .zl {
+        display: inline-block;
+        background: var(--blue);
+        color: #fff;
+        font-weight: 700;
+        font-size: 16px;
+        border-radius: 6px;
+        padding: 3px 12px;
+        margin-bottom: 14px;
+      }
+      .flow {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+      }
+      .node {
+        background: var(--blue-ww);
+        border: 1px solid #bfd6ea;
+        border-radius: 10px;
+        padding: 10px 14px;
+        line-height: 1.55;
+      }
+      .node b {
+        display: block;
+      }
+      .node small {
+        font-size: 15px;
+        color: var(--sub);
+      }
+      .node.calc {
+        background: #fff;
+        border: 2px solid var(--blue);
+      }
+      .node.view {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: #fff;
+      }
+      .node.view small {
+        color: #dcebf7;
+      }
+      .down {
+        text-align: center;
+        color: var(--blue);
+        font-size: 20px;
+        line-height: 1.2;
+        padding: 3px 0;
+      }
+      .side {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .ext {
+        border-radius: 12px;
+        padding: 14px 16px;
+        background: #fff;
+        border: 2px dashed #9db4c9;
+      }
+      .ext b {
+        display: block;
+        margin-bottom: 2px;
+      }
+      .ext small {
+        font-size: 15px;
+        color: var(--sub);
+        display: block;
+        line-height: 1.6;
+      }
+      .ext .dir {
+        display: inline-block;
+        font-size: 14px;
+        font-weight: 700;
+        border-radius: 4px;
+        padding: 1px 8px;
+        margin-top: 6px;
+      }
+      .ext.pub .dir {
+        background: var(--ok-w);
+        color: var(--ok);
+      }
+      .ext.ai {
+        border-color: #e7c46a;
+        background: #fffcf2;
+      }
+      .ext.ai .dir {
+        background: var(--warn-w);
+        color: #8a5f00;
+      }
+      .ext.cx {
+        border-style: solid;
+        border-color: var(--line);
+        background: #fafbfc;
+      }
+      .ext.cx .dir {
+        background: #eef1f4;
+        color: #4a5560;
+      }
+
+      /* ガント */
+      table.gantt {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 760px;
+        font-size: 16px;
+      }
+      .gantt th,
+      .gantt td {
+        border-bottom: 1px solid var(--line);
+        border-right: 1px solid #eef2f6;
+        padding: 10px 10px;
+        text-align: center;
+      }
+      .gantt thead th {
+        background: #f0f4f8;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .gantt thead th small {
+        display: block;
+        font-weight: 400;
+        color: var(--sub);
+        font-size: 14px;
+      }
+      .gantt td:first-child,
+      .gantt th:first-child {
+        text-align: left;
+        width: 30%;
+      }
+      .gantt td.on {
+        background: var(--blue);
+        color: #fff;
+        font-weight: 700;
+        font-size: 15px;
+      }
+      .gantt td.lt {
+        background: #cfe3f4;
+        color: var(--blue-d);
+        font-weight: 700;
+        font-size: 15px;
+      }
+      .gantt td.op {
+        background: var(--ok);
+        color: #fff;
+        font-size: 15px;
+      }
+      .gantt tr.gate td {
+        background: #fff8f5;
+        color: #b52d08;
+        font-weight: 700;
+        font-size: 15px;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-top: 20px;
+      }
+      .step {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px 16px 14px;
+        display: flex;
+        flex-direction: column;
+      }
+      .step .sn {
+        font-size: 14px;
+        font-weight: 700;
+        color: #fff;
+        background: var(--blue);
+        border-radius: 4px;
+        padding: 1px 8px;
+        align-self: flex-start;
+      }
+      .step .st {
+        font-size: 19px;
+        font-weight: 700;
+        margin: 8px 0 2px;
+        line-height: 1.45;
+      }
+      .step .sp {
+        font-size: 15px;
+        color: var(--sub);
+        margin-bottom: 8px;
+      }
+      .step .row {
+        font-size: 16px;
+        margin: 4px 0;
+      }
+      .step .row .lbl {
+        font-weight: 700;
+        color: var(--blue-d);
+      }
+      .step .gate {
+        margin-top: auto;
+        padding-top: 10px;
+        border-top: 1px dashed var(--line);
+        font-size: 16px;
+      }
+      .step .gate .lbl {
+        font-weight: 700;
+        color: #b52d08;
+      }
+
+      /* 体制 */
+      .team {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 18px;
+      }
+      .team h3 {
+        margin-top: 0;
+      }
+      .role {
+        display: flex;
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .role:last-child {
+        border-bottom: none;
+      }
+      .role .who {
+        flex: none;
+        width: 170px;
+        font-weight: 700;
+        color: var(--blue-d);
+        line-height: 1.6;
+      }
+      .role .what {
+        line-height: 1.7;
+      }
+
+      /* 受入 */
+      .accept {
+        counter-reset: ac;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .accept li {
+        counter-increment: ac;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px 16px 12px 54px;
+        position: relative;
+        line-height: 1.7;
+      }
+      .accept li:before {
+        content: counter(ac);
+        position: absolute;
+        left: 14px;
+        top: 12px;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--ok);
+        color: #fff;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+      }
+
+      /* KPI */
+      .kpi .card h3 {
+        margin: 0 0 8px;
+        font-size: 20px;
+      }
+      .kpi .card {
+        border-top: 5px solid var(--blue);
+      }
+      .kpi .card.lead2 {
+        border-top-color: #2fa3e0;
+      }
+      .kpi .card.health {
+        border-top-color: var(--ok);
+      }
+      .kpi .card.outside {
+        border-top-color: #8d99a6;
+      }
+
+      /* 決めたいこと */
+      .decide {
+        counter-reset: dc;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .decide li {
+        counter-increment: dc;
+        position: relative;
+        padding: 12px 0 12px 48px;
+        border-bottom: 1px solid var(--line);
+      }
+      .decide li:last-child {
+        border-bottom: none;
+      }
+      .decide li:before {
+        content: counter(dc);
+        position: absolute;
+        left: 0;
+        top: 12px;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: var(--red);
+        color: #fff;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .decide li span {
+        display: block;
+        font-size: 16px;
+        color: var(--sub);
+      }
+
+      footer {
+        margin-top: 60px;
+        background: var(--ink);
+        color: #e9e4e2;
+        padding: 30px 0 36px;
+        font-size: 15.5px;
+        line-height: 1.8;
+      }
+      footer .fb {
+        font-weight: 700;
+        font-size: 18px;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+      footer .fb i {
+        display: inline-block;
+        width: 11px;
+        height: 11px;
+        background: var(--red);
+        border-radius: 2px;
+      }
+
+      @media (max-width: 980px) {
+        .grid4,
+        .steps {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .agenda {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .agenda > div:nth-child(3) {
+          border-right: none;
+        }
+        .agenda > div:nth-child(-n + 3) {
+          border-bottom: 1px solid var(--line);
+        }
+        .arch {
+          grid-template-columns: 1fr;
+        }
+        .screen .body {
+          grid-template-columns: 1fr;
+        }
+        .gridimg {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 720px) {
+        .wrap {
+          padding: 0 16px;
+        }
+        .hero h1 {
+          font-size: 30px;
+        }
+        .hero h1 small {
+          font-size: 19px;
+        }
+        h2 {
+          font-size: 25px;
+          gap: 10px;
+        }
+        h3 {
+          font-size: 20px;
+        }
+        .grid2,
+        .grid3,
+        .grid4,
+        .steps,
+        .team,
+        .accept {
+          grid-template-columns: 1fr;
+        }
+        .agenda {
+          grid-template-columns: 1fr 1fr;
+        }
+        .agenda > div {
+          border-right: none;
+          border-bottom: 1px solid var(--line);
+        }
+        .agenda > div:nth-child(odd) {
+          border-right: 1px solid var(--line);
+        }
+        .layers {
+          grid-template-columns: 1fr;
+        }
+        .tiles {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .role {
+          flex-direction: column;
+          gap: 2px;
+        }
+        .role .who {
+          width: auto;
+        }
+        nav.toc {
+          position: static;
+        }
+        nav.toc ol {
+          padding: 8px 16px;
+          gap: 2px 14px;
+          font-size: 15px;
+        }
+        section {
+          padding-top: 44px;
+        }
+      }
+      @media print {
+        nav.toc {
+          position: static;
+        }
+        section {
+          break-inside: auto;
+        }
+        .qa,
+        .card,
+        .step,
+        .point {
+          break-inside: avoid;
+        }
+        body {
+          background: #fff;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <div class="brand"><i></i>株式会社コミクス</div>
+        <p class="to">
+          株式会社ウィルグループ／株式会社ウィルオブ・ワーク／株式会社ウィルオブ・コンストラクション<br />経営企画・事業企画・ITご担当の皆さまへ
+        </p>
+        <h1>
+          AI経営コックピット 導入の進め方<small
+            >国内外のグループ約9社の経営数字を、安全な環境で1画面に</small
+          >
+        </h1>
+        <p class="meta">
+          2026年12月8日（火）お打合せ資料　｜　株式会社コミクス
+        </p>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="目次">
+      <ol>
+        <li><a href="#summary">要点</a></li>
+        <li><a href="#background">1 経緯</a></li>
+        <li><a href="#image">2 完成イメージ</a></li>
+        <li><a href="#concerns">3 ご懸念と対応</a></li>
+        <li><a href="#security">4 セキュリティ</a></li>
+        <li><a href="#arch">5 構成図</a></li>
+        <li><a href="#kpi">6 KPI案</a></li>
+        <li><a href="#schedule">7 スケジュール</a></li>
+        <li><a href="#team">8 体制</a></li>
+        <li><a href="#accept">9 完成の基準</a></li>
+        <li><a href="#risk">10 リスク</a></li>
+        <li><a href="#today">11 本日決めたいこと</a></li>
+      </ol>
+    </nav>
+
+    <main class="wrap">
+      <!-- 要点 -->
+      <section id="summary">
+        <div class="intro">
+          <p>
+            11月6日に村上社長とお話しした内容をもとに、ご要望の経営ダッシュボード（以下「経営コックピット」）を、御社グループで<b>どのように作り、どのように安全に運用するか</b>をまとめました。11月6日の場にいらっしゃらなかった皆さまにも、このページだけで経緯と進め方がお分かりいただけるよう書いています。
+          </p>
+          <p style="margin: 0">
+            ITとセキュリティの観点でご確認いただきたい点は、<a href="#security"
+              >「4. セキュリティの考え方」</a
+            >と<a href="#arch">「5. 構成とデータの流れ」</a
+            >に詳しく記載しました。
+          </p>
+        </div>
+
+        <h2><span class="no">要点</span>4行でいうと</h2>
+        <div class="grid4">
+          <div class="point">
+            <div class="k">つくるもの</div>
+            <div class="h">9社の数字を<br />1画面に</div>
+            <p>
+              国内外のグループ各社の経営数字を同じ物差しで並べ、注意すべき箇所だけをお知らせします。
+            </p>
+          </div>
+          <div class="point red">
+            <div class="k">守り方</div>
+            <div class="h">データは<br />社外に出さない</div>
+            <p>
+              保管も計算も御社の環境内で行います。開発はダミーデータで進め、数字の計算にAIは使いません。
+            </p>
+          </div>
+          <div class="point">
+            <div class="k">進め方</div>
+            <div class="h">2〜3社から始め<br />3か月で9社へ</div>
+            <p>
+              パイロットから始め、ご発注から3か月以内に約9社へ広げます。区切りごとに御社にご判断いただきます。
+            </p>
+          </div>
+          <div class="point">
+            <div class="k">現場の負担</div>
+            <div class="h">新しい入力作業は<br />お願いしない</div>
+            <p>
+              事業会社にお願いするのは、いま作っている月次資料を決まったフォルダに置くことだけです。
+            </p>
+          </div>
+        </div>
+
+        <h3>本日（12月8日・60分）の流れ</h3>
+        <div class="agenda">
+          <div>
+            <div class="t">0:00〜</div>
+            <div class="s">ご挨拶・経緯</div>
+            <div class="r">5分｜1章</div>
+          </div>
+          <div>
+            <div class="t">0:05〜</div>
+            <div class="s">完成イメージ</div>
+            <div class="r">10分｜2章</div>
+          </div>
+          <div>
+            <div class="t">0:15〜</div>
+            <div class="s">ご懸念・セキュリティ・構成</div>
+            <div class="r">15分｜3〜5章</div>
+          </div>
+          <div>
+            <div class="t">0:30〜</div>
+            <div class="s">KPIとデータの所在</div>
+            <div class="r">15分｜6章</div>
+          </div>
+          <div>
+            <div class="t">0:45〜</div>
+            <div class="s">進め方・体制・完成の基準</div>
+            <div class="r">10分｜7〜10章</div>
+          </div>
+          <div>
+            <div class="t">0:55〜</div>
+            <div class="s">決めること・次回日程</div>
+            <div class="r">5分｜11章</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1 経緯 -->
+      <section id="background">
+        <h2><span class="no">1</span>これまでの経緯と、村上社長のご要望</h2>
+        <p class="lead">
+          村上社長とのお話で見えてきた課題と、今回のお打合せの位置づけです。
+        </p>
+        <div class="grid2">
+          <div class="card">
+            <h3 style="margin-top: 0">経緯</h3>
+            <ul class="timeline">
+              <li><span class="d">2026年10月</span>村上社長と意見交換</li>
+              <li>
+                <span class="d">11月6日</span
+                >情報交換のお打合せ（オンライン・30分）。グループの経営情報の現状と、経営コックピットの方向性を共有
+              </li>
+              <li>
+                <span class="d">11月10日</span
+                >村上社長より、経営企画本部が窓口となり、ITご担当の方にもご同席いただく旨のご連絡
+              </li>
+              <li class="now">
+                <span class="d">12月8日</span
+                >本日。進め方とセキュリティを具体的にご説明し、最初の一歩を決める
+              </li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="margin-top: 0">村上社長のご要望（11月6日）</h3>
+            <ul class="dots">
+              <li>
+                国内・海外の約9社の情報が、形式も置き場所もばらばらで、<b
+                  >整理も横比較もできていない</b
+                >
+              </li>
+              <li>
+                量が多いので、全部ではなく<b>「注意すべきところ」だけ</b>を知りたい
+              </li>
+              <li>
+                社内の情報は<b>安全な環境に置いたまま</b>、競合や顧客の動きなど社外の情報とも組み合わせて見たい
+              </li>
+              <li>
+                社内のITご担当が見て<b>「大丈夫」と判断できる形</b>で進めたい
+              </li>
+              <li>グループの他の代表の方も、同じ課題をお持ちと思われる</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout">
+          <b>このページの目的：</b
+          >村上社長からは「社内のご担当の皆さまが『これなら大丈夫、進められます』と言える状態で進めたい」とのお話がありました。このページは、そのご判断の材料としてお使いください。
+        </div>
+      </section>
+
+      <!-- 2 完成イメージ -->
+      <section id="image">
+        <h2><span class="no">2</span>完成イメージ：何が見えるようになるか</h2>
+        <p class="lead">
+          画面は「全体 → 会社別 →
+          注意点」の3段構えです。下の図は構成をお伝えするためのもので、社名・数値は仮のものです。
+        </p>
+        <div class="gridimg">
+          <div>
+            <div
+              class="screen"
+              role="img"
+              aria-label="経営コックピットの画面構成のイメージ"
+            >
+              <div class="bar">
+                <span class="ttl">グループ経営コックピット</span
+                ><span class="asof"
+                  >各社の最新月次・データ時点を会社ごとに表示</span
+                >
+              </div>
+              <div class="body">
+                <div class="tiles">
+                  <div class="tile">
+                    <div class="n">A社</div>
+                    <div class="v">売上 前年比 +6%<br />粗利率 計画どおり</div>
+                  </div>
+                  <div class="tile y">
+                    <div class="n">B社</div>
+                    <div class="v">売上 前年比 −2%<br />受注 減少ぎみ</div>
+                  </div>
+                  <div class="tile">
+                    <div class="n">C社</div>
+                    <div class="v">売上 前年比 +3%<br />稼働数 増加</div>
+                  </div>
+                  <div class="tile r">
+                    <div class="n">D社</div>
+                    <div class="v">粗利率 3か月連続低下</div>
+                  </div>
+                  <div class="tile">
+                    <div class="n">E社</div>
+                    <div class="v">計画比 101%</div>
+                  </div>
+                  <div class="tile">
+                    <div class="n">F社（海外）</div>
+                    <div class="v">円換算 前年比 +4%</div>
+                  </div>
+                  <div class="tile y">
+                    <div class="n">G社（海外）</div>
+                    <div class="v">月次未着（前月値を表示）</div>
+                  </div>
+                  <div class="tile">
+                    <div class="n">H社</div>
+                    <div class="v">計画比 99%</div>
+                  </div>
+                  <div class="tile">
+                    <div class="n">I社</div>
+                    <div class="v">売上 前年比 +8%</div>
+                  </div>
+                </div>
+                <div class="alerts">
+                  <div class="ah">注意すべき点（3件）</div>
+                  <div class="ai">
+                    D社：粗利率が3か月連続で低下。主因の候補は人件費の上昇。
+                    <div class="src">根拠：D社 月次損益 3ページ</div>
+                  </div>
+                  <div class="ai">
+                    B社：新規受注が前年同月を2か月連続で下回る。
+                    <div class="src">根拠：B社 営業月報</div>
+                  </div>
+                  <div class="ai">
+                    G社：今月の資料が未着。前月の数値で表示中。
+                    <div class="src">更新状況の一覧より</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="cap">
+              緑＝計画どおり、黄＝注意、赤＝要確認。色の基準（しきい値）は御社と決めて固定します。
+            </p>
+          </div>
+          <div class="layers">
+            <div class="layer">
+              <div class="num">1</div>
+              <div>
+                <b>グループ全体</b
+                ><br />約9社の主要な指標を信号の色で一覧。どこを見ればよいかが一目で分かります。
+              </div>
+            </div>
+            <div class="layer">
+              <div class="num">2</div>
+              <div>
+                <b>会社別・横比較</b
+                ><br />前年同月比・計画比・粗利率などを同じ物差しで並べます。会社ごとに違う資料の形は、取り込む側でそろえます。
+              </div>
+            </div>
+            <div class="layer">
+              <div class="num">3</div>
+              <div>
+                <b>注意点の通知</b
+                ><br />あらかじめ決めた基準を超えた項目だけを、根拠の数値と元資料の場所つきでお知らせします。
+              </div>
+            </div>
+            <div class="layer">
+              <div class="num">＋</div>
+              <div>
+                <b>社外の情報</b
+                ><br />競合の発表・業界の動き・求人動向などの公開情報を、関係する会社の横に表示します。
+              </div>
+            </div>
+            <p class="note" style="margin-top: 6px">
+              更新は各社の月次締めに合わせた月1回を基本とし、自動で取れる指標は週次にもできます。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 ご懸念 -->
+      <section id="concerns">
+        <h2><span class="no">3</span>想定されるご懸念と、私たちのやり方</h2>
+        <p class="lead">
+          お打合せの中でお聞きしたことと、同様の取り組みでよくいただくご質問をもとにまとめました。それぞれ「御社が確認できること」を添えています。
+        </p>
+        <div class="grid2">
+          <article class="qa">
+            <div class="q">
+              <span class="tag">ご懸念 1</span>社内のデータが外に出ないか
+            </div>
+            <div class="a">
+              <p>
+                経営コックピットの本体とデータは、<b>御社が管理する環境の中</b>に置きます。コミクスのサーバーには置きません。開発はダミーデータで行い、実データをつなぐ作業は御社の環境で、ご担当者の立ち会いのもとで行います。スタッフ・求職者・顧客個人などの<b>個人情報は取り込みません</b>。
+              </p>
+            </div>
+            <div class="proof">
+              <span class="lbl">御社が確認できること：</span
+              >着手前に、構成図・データの流れ図・セキュリティチェックシートへの回答をIT部門へ提出します（4章）。
+            </div>
+          </article>
+
+          <article class="qa">
+            <div class="q">
+              <span class="tag">ご懸念 2</span>AIに社内のデータを渡して大丈夫か
+            </div>
+            <div class="a">
+              <p>
+                AIによるコメント機能は<b>後から足せる部品</b>です。集計・横比較・注意点の通知はAIなしで動きます。AIを使う場合は、<b>御社が承認済みのAI環境だけ</b>を使い、入力が学習に使われない法人向けの契約に限ります。送るのは集計済みの数値など要約に必要な最小限で、原本や個人情報は送りません。
+              </p>
+            </div>
+            <div class="proof">
+              <span class="lbl">御社が確認できること：</span
+              >AIへ送る項目の一覧を事前に提出します。機能はIT部門の承認後に有効にし、御社でいつでも止められます。
+            </div>
+          </article>
+
+          <article class="qa">
+            <div class="q">
+              <span class="tag">ご懸念 3</span>AIが数字を間違えないか
+            </div>
+            <div class="a">
+              <p>
+                <b>数字の集計・計算にAIは使いません。</b
+                >決まった計算式のプログラムで処理するため、同じ資料からは必ず同じ結果が出ます。AIの役割は、異常の言葉での説明・要約・資料からの候補の抜き出しに限ります。PDFなどからAIが読み取った値は「候補」として元資料のページに結びつけ、人が確かめてから反映します。
+              </p>
+            </div>
+            <div class="proof">
+              <span class="lbl">御社が確認できること：</span
+              >受入時に、画面の数値と元資料を全件突き合わせた照合表を提出します。
+            </div>
+          </article>
+
+          <article class="qa">
+            <div class="q">
+              <span class="tag">ご懸念 4</span
+              >9社の形式がばらばらで、まとまるのか
+            </div>
+            <div class="a">
+              <p>
+                各社の資料は<b>今の形のまま</b>受け取り、取り込む側でそろえます。最初に会社ごとの「KPI項目定義書」（指標の名前・計算式・元資料のどこから取るか）を作り、御社の合意を得てから作ります。まず2〜3社で型を作り、それを残りの会社に広げます。
+              </p>
+            </div>
+            <div class="proof">
+              <span class="lbl">御社が確認できること：</span
+              >KPI項目定義書を経営企画本部でレビューし、承認いただいてから実装に入ります。
+            </div>
+          </article>
+
+          <article class="qa">
+            <div class="q">
+              <span class="tag">ご懸念 5</span>事業会社の負担が増えないか
+            </div>
+            <div class="a">
+              <p>
+                新しい入力画面や報告の書式は作りません。各社にお願いするのは、<b>いま作っている月次資料を決まったフォルダに置くこと</b>だけです。システムから自動で取れるものは自動で取ります。
+              </p>
+            </div>
+            <div class="proof">
+              <span class="lbl">御社が確認できること：</span
+              >パイロットで、各社ご担当の作業時間を実測してご報告します。
+            </div>
+          </article>
+
+          <article class="qa">
+            <div class="q">
+              <span class="tag">ご懸念 6</span
+              >海外子会社の言語・通貨・決算期の違い
+            </div>
+            <div class="a">
+              <p>
+                英語などの資料はそのまま受け取り、項目の対応表で日本語の指標に結びつけます。<b>通貨の換算ルール</b>（例：月中平均レート）と<b>決算期・締め日のずれの扱い</b>はKPI項目定義書で決めて固定し、画面には会社ごとに「何月時点のデータか」を表示します。
+              </p>
+            </div>
+            <div class="proof">
+              <span class="lbl">御社が確認できること：</span
+              >換算ルールと期ずれの扱いを定義書に明記し、経営企画本部で承認いただきます。
+            </div>
+          </article>
+
+          <article class="qa">
+            <div class="q">
+              <span class="tag">ご懸念 7</span
+              >コミクスがいないと動かせないのでは
+            </div>
+            <div class="a">
+              <p>
+                ソースコード・設計書・運用手順書を一式お渡しし、経営企画のご担当者向けに引き継ぎ研修を行います。<b>毎月の更新を御社だけで回せること</b>をゴールにし、特殊なツールや独自のクラウドに頼らない構成にします。
+              </p>
+            </div>
+            <div class="proof">
+              <span class="lbl">御社が確認できること：</span
+              >受入条件に「コミクス不在で月次更新を1回完了できること」を入れます（9章）。
+            </div>
+          </article>
+
+          <article class="qa">
+            <div class="q">
+              <span class="tag">ご懸念 8</span>誰が何を見られるのか
+            </div>
+            <div class="a">
+              <p>
+                閲覧の範囲を役割ごとに分けます（例：グループの経営層は全社、各社の代表は自社と全体の要約）。権限の管理には<b>御社の既存のアカウントと権限の仕組み</b>を使い、閲覧・更新の記録が残る形にします。
+              </p>
+            </div>
+            <div class="proof">
+              <span class="lbl">御社が確認できること：</span
+              >権限表を設計書に含め、受入時に「権限のない人が見られないこと」を試験します。
+            </div>
+          </article>
+
+          <article class="qa">
+            <div class="q">
+              <span class="tag">ご懸念 9</span
+              >3か月でできるのか、途中で見直せるか
+            </div>
+            <div class="a">
+              <p>
+                3か月の中に区切りを置き、それぞれ<b>「何ができていれば次へ進むか」を先に決めます</b>。特にパイロットの後は、9社へ広げる前に御社に結果をご確認いただきます。遅れの原因になりやすいデータの準備とIT審査は、着手前から並行して進めます。
+              </p>
+            </div>
+            <div class="proof">
+              <span class="lbl">御社が確認できること：</span
+              >隔週の定例（30分）で、進み具合と課題を毎回ご報告します（7章）。
+            </div>
+          </article>
+
+          <article class="qa">
+            <div class="q">
+              <span class="tag">ご懸念 10</span
+              >体制が変わったら作り直しになるのでは
+            </div>
+            <div class="a">
+              <p>
+                会社の一覧や事業の区分は、プログラムの中に固定せず<b>設定として持たせます</b>。会社の統合・名称変更・対象会社の追加は、設定の変更で対応できる作りにします。
+              </p>
+            </div>
+            <div class="proof">
+              <span class="lbl">御社が確認できること：</span
+              >会社の追加・変更の手順を運用手順書に記載し、引き継ぎ研修で実際に操作いただきます。
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4 セキュリティ -->
+      <section id="security">
+        <h2>
+          <span class="no">4</span>セキュリティの考え方（ITご担当者さま向け）
+        </h2>
+        <p class="lead">
+          「どこに保存し、何がどこへ動き、誰が計算するか」を分けて設計します。
+        </p>
+
+        <div class="grid3 sec3">
+          <div class="card">
+            <div class="lbl">保存</div>
+            <div class="big">すべて御社の環境内</div>
+            <p style="margin: 0">
+              資料の原本・集計結果・画面は、御社が管理する環境に置きます。コミクスの端末やサーバーには実データを保存しません。
+            </p>
+          </div>
+          <div class="card">
+            <div class="lbl">計算</div>
+            <div class="big">決まった計算式で処理</div>
+            <p style="margin: 0">
+              集計・比較・注意点の判定は、プログラムの計算式で行います。AIは使わないため、結果は毎回同じで、検算もできます。
+            </p>
+          </div>
+          <div class="card ai">
+            <div class="lbl">AI（使う場合のみ）</div>
+            <div class="big">御社承認のAIに、最小限だけ</div>
+            <p style="margin: 0">
+              御社が承認済みのAI環境のみ・学習に使われない契約のみ。送るのは集計値の一部で、IT部門の承認後に有効にします。
+            </p>
+          </div>
+        </div>
+
+        <h3>データの種類ごとの扱い</h3>
+        <div class="tblwrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>データ</th>
+                <th>置き場所</th>
+                <th>AIに渡すか</th>
+                <th>補足</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>各社の月次資料（原本）</th>
+                <td>御社の環境内</td>
+                <td class="no">渡さない</td>
+                <td>Excel・PDF・CSVなど、今の形のまま</td>
+              </tr>
+              <tr>
+                <th>集計済みのKPI</th>
+                <td>御社の環境内</td>
+                <td class="opt">承認時のみ・最小限</td>
+                <td>会社・事業単位の数値。コメントを作るのに必要な項目だけ</td>
+              </tr>
+              <tr>
+                <th>個人情報</th>
+                <td>取り込まない</td>
+                <td class="no">渡さない</td>
+                <td>スタッフ・求職者・顧客個人のデータは扱いません</td>
+              </tr>
+              <tr>
+                <th>社外の公開情報</th>
+                <td>御社の環境内に保存</td>
+                <td class="yes">渡してよい</td>
+                <td>
+                  ニュース・決算発表・公的統計など。社外から社内への一方向のみ
+                </td>
+              </tr>
+              <tr>
+                <th>開発用のデータ</th>
+                <td>コミクス</td>
+                <td>—</td>
+                <td>ダミーデータのみ。御社の実データは含みません</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid2" style="margin-top: 22px">
+          <div class="card">
+            <h3 style="margin-top: 0">コミクスがしないこと</h3>
+            <ul class="dots never">
+              <li>
+                御社の実データを、コミクスの端末・サーバー・個人のクラウドに保存しない
+              </li>
+              <li>御社が承認していないAIサービスに、御社のデータを入れない</li>
+              <li>個人情報を経営コックピットに取り込まない</li>
+              <li>
+                御社のシステムへの常時の遠隔接続を求めない（必要なときは、御社のルールに沿って期間と範囲を限ったアカウントを発行いただきます）
+              </li>
+              <li>
+                御社の許可なく、社名・数値・画面を事例として外部に出さない
+              </li>
+            </ul>
+            <p class="note" style="margin: 10px 0 0">
+              開発作業ではAIの開発支援ツールを使いますが、扱うのはダミーデータとプログラムだけで、御社の実データは含みません。
+            </p>
+          </div>
+          <div class="card">
+            <h3 style="margin-top: 0">着手前にお出しするもの（IT審査用）</h3>
+            <ul class="dots">
+              <li><b>構成図</b>：どこに何を置くか</li>
+              <li>
+                <b>データの流れ図</b
+                >：何がどこへ動くか（AIへ送る項目の一覧を含む）
+              </li>
+              <li>
+                <b>セキュリティチェックシートへの回答</b
+                >：御社の書式で回答します（書式がない場合はコミクスの書式で）
+              </li>
+              <li><b>使用するソフトウェア・外部サービスの一覧</b></li>
+              <li><b>権限表</b>：誰が何を見られるか</li>
+              <li><b>秘密保持契約</b>の締結</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>構成は、御社の基盤に合わせて選びます</h3>
+        <p>
+          新しいクラウドサービスの契約を前提にはしません。本日、御社の基盤と社内ルールをお聞きしたうえで、次のような候補から推奨案を1つに絞り、IT審査用の資料に落とし込みます。
+        </p>
+        <div class="tblwrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>候補</th>
+                <th>置き場所の例</th>
+                <th>向いている場面</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>A. 御社のクラウド環境内</th>
+                <td>
+                  御社が契約済みの業務用クラウド（ファイル共有・社内向けWeb画面）
+                </td>
+                <td>複数の役員が社外からも安全に見たい場合</td>
+              </tr>
+              <tr>
+                <th>B. 御社の社内サーバー</th>
+                <td>御社のデータセンター・社内ネットワーク内</td>
+                <td>社外からの閲覧が不要で、社内基準が特に厳しい場合</td>
+              </tr>
+              <tr>
+                <th>C. 経営企画の管理端末</th>
+                <td>御社が管理するPC1台の中で完結</td>
+                <td>パイロットを最小の構成で素早く始めたい場合</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-top: 10px">
+          どの候補でも、実データは御社の環境の外に出ません。パイロットはCで始め、9社への展開時にAかBへ移す進め方もできます。
+        </p>
+      </section>
+
+      <!-- 5 構成図 -->
+      <section id="arch">
+        <h2><span class="no">5</span>構成とデータの流れ</h2>
+        <p class="lead">
+          青い枠の中が御社の環境です。実データはこの枠の外に出ません。
+        </p>
+        <div class="arch">
+          <div class="zone">
+            <span class="zl">御社グループの環境内</span>
+            <div class="flow">
+              <div class="node">
+                <b>① 各社の月次資料</b
+                ><small>Excel・PDF・CSV（国内外の約9社）。今の形のまま</small>
+              </div>
+              <div class="down" aria-hidden="true">▼</div>
+              <div class="node">
+                <b>② 決まったフォルダ</b
+                ><small
+                  >各社のご担当が置くだけ。自動で取れるものは自動で取得</small
+                >
+              </div>
+              <div class="down" aria-hidden="true">▼</div>
+              <div class="node calc">
+                <b>③ 取り込み・集計のプログラム</b
+                ><small
+                  >KPI項目定義書どおりの計算式で処理（AIは使わない）。元資料との突き合わせ記録も残す</small
+                >
+              </div>
+              <div class="down" aria-hidden="true">▼</div>
+              <div class="node">
+                <b>④ KPIデータ</b
+                ><small>会社・事業単位の集計値のみ（個人情報なし）</small>
+              </div>
+              <div class="down" aria-hidden="true">▼</div>
+              <div class="node view">
+                <b>⑤ 経営コックピットの画面</b
+                ><small
+                  >役割ごとの閲覧範囲・閲覧と更新の記録（御社の権限の仕組みを使用）</small
+                >
+              </div>
+            </div>
+          </div>
+          <div class="side">
+            <div class="ext pub">
+              <b>社外の公開情報</b
+              ><small>業界ニュース・競合の発表・公的統計など</small
+              ><span class="dir">社外 → 社内の一方向のみ</span>
+            </div>
+            <div class="ext ai">
+              <b>御社承認のAI（使う場合のみ）</b
+              ><small
+                >④の集計値の一部を送り、⑤に表示するコメントを受け取る。学習に使われない契約に限る</small
+              ><span class="dir">IT部門の承認後に有効化</span>
+            </div>
+            <div class="ext cx">
+              <b>コミクス</b
+              ><small
+                >ダミーデータで開発し、プログラム・設計書・手順書を納品。実データは保存しない</small
+              ><span class="dir">納品物のみ御社へ</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 KPI -->
+      <section id="kpi">
+        <h2><span class="no">6</span>KPIのたたき台（人材サービス業の例）</h2>
+        <p class="lead">
+          議論の出発点としてのたたき台です。本日のお打合せと、その後のKPI定義の場（60分）で確定させます。指標は多すぎると見られなくなるため、1社あたり10前後から始めることをおすすめします。
+        </p>
+        <div class="grid4 kpi">
+          <div class="card">
+            <h3>結果の指標</h3>
+            <ul class="dots">
+              <li>売上高</li>
+              <li>売上総利益・粗利率</li>
+              <li>営業利益</li>
+              <li>計画比・前年同月比</li>
+            </ul>
+          </div>
+          <div class="card lead2">
+            <h3>先行の指標</h3>
+            <ul class="dots">
+              <li>新規受注（件数・金額）</li>
+              <li>稼働中のスタッフ数</li>
+              <li>契約の更新率</li>
+              <li>応募数・採用数</li>
+            </ul>
+          </div>
+          <div class="card health">
+            <h3>健全性の指標</h3>
+            <ul class="dots">
+              <li>スタッフ・社員の離職率</li>
+              <li>売掛金の回収状況</li>
+              <li>人件費率・販管費率</li>
+            </ul>
+          </div>
+          <div class="card outside">
+            <h3>社外の情報</h3>
+            <ul class="dots">
+              <li>競合の主な発表</li>
+              <li>業界・制度の動き</li>
+              <li>求人倍率などの公的統計</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note" style="margin-top: 12px">
+          建設分野・海外の会社は、業態に合わせて指標を追加・置き換えます。注意点の基準（例：粗利率が3か月連続で下がったら黄色）も、指標と一緒に決めます。
+        </p>
+      </section>
+
+      <!-- 7 スケジュール -->
+      <section id="schedule">
+        <h2><span class="no">7</span>進め方とスケジュール</h2>
+        <p class="lead">
+          ご発注から3か月以内に、約9社分の経営コックピットを御社の環境で動かします。時期はご発注月を「1か月目」とした目安です。
+        </p>
+        <div class="tblwrap">
+          <table class="gantt">
+            <thead>
+              <tr>
+                <th>作業</th>
+                <th>準備<small>ご発注まで</small></th>
+                <th>1か月目</th>
+                <th>2か月目</th>
+                <th>3か月目</th>
+                <th>4か月目〜</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>データの所在の整理・KPI定義・IT審査</td>
+                <td class="on">実施</td>
+                <td class="lt">仕上げ</td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>パイロット（2〜3社）</td>
+                <td></td>
+                <td class="on">実施</td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>約9社へ展開・注意点の通知・社外情報</td>
+                <td></td>
+                <td></td>
+                <td class="on">実施</td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>毎月の更新の自動化・AIコメント（承認後）</td>
+                <td></td>
+                <td></td>
+                <td class="lt">準備</td>
+                <td class="on">実施</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>受入試験・引き継ぎ研修</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="on">実施</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>運用の定着・利用者の追加</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="op">伴走</td>
+              </tr>
+              <tr class="gate">
+                <td>御社のご判断</td>
+                <td>◆ご発注</td>
+                <td>◆広げるか判断</td>
+                <td></td>
+                <td>◆受入</td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <span class="sn">準備</span>
+            <div class="st">データの所在とKPIを決める</div>
+            <div class="sp">本日〜ご発注まで（目安2〜4週間）</div>
+            <div class="row">
+              <span class="lbl">やること：</span
+              >対象者とパイロット会社の決定、データの所在の整理（30分）、KPI定義の場（60分）、IT審査用資料の提出
+            </div>
+            <div class="row">
+              <span class="lbl">成果物：</span
+              >データ所在の一覧、KPI項目定義書（案）、IT審査用資料一式
+            </div>
+            <div class="gate">
+              <span class="lbl">次へ進む条件：</span>IT審査のご了承とご発注
+            </div>
+          </div>
+          <div class="step">
+            <span class="sn">1か月目</span>
+            <div class="st">2〜3社でパイロット</div>
+            <div class="sp">国内1社＋海外1社を含めることを推奨</div>
+            <div class="row">
+              <span class="lbl">やること：</span
+              >パイロット会社の資料で取り込み・集計を作り、画面の第1版を作成
+            </div>
+            <div class="row">
+              <span class="lbl">成果物：</span>画面
+              第1版、元資料との照合表、各社ご担当の作業時間の実測
+            </div>
+            <div class="gate">
+              <span class="lbl">次へ進む条件：</span
+              >数値が元資料と一致し、見たい形になっていると御社にご確認いただくこと
+            </div>
+          </div>
+          <div class="step">
+            <span class="sn">2か月目</span>
+            <div class="st">約9社へ展開</div>
+            <div class="sp">パイロットで作った型を横に広げる</div>
+            <div class="row">
+              <span class="lbl">やること：</span
+              >残りの会社を追加、横比較・注意点の通知・社外情報の取り込み
+            </div>
+            <div class="row">
+              <span class="lbl">成果物：</span>画面 第2版、注意点の基準表
+            </div>
+            <div class="gate">
+              <span class="lbl">次へ進む条件：</span
+              >注意点の通知が合意した基準どおりに動くこと
+            </div>
+          </div>
+          <div class="step">
+            <span class="sn">3か月目</span>
+            <div class="st">仕上げと引き継ぎ</div>
+            <div class="sp">御社だけで回せる状態にする</div>
+            <div class="row">
+              <span class="lbl">やること：</span
+              >毎月の更新の自動化、AIコメント（IT承認後）、受入試験、引き継ぎ研修
+            </div>
+            <div class="row">
+              <span class="lbl">成果物：</span
+              >ソース・設計書・運用手順書、受入報告書
+            </div>
+            <div class="gate">
+              <span class="lbl">次へ進む条件：</span
+              >9章の受入条件をすべて満たすこと
+            </div>
+          </div>
+        </div>
+        <p class="note" style="margin-top: 14px">
+          打合せは隔週30分（オンライン）を基本とし、ご連絡は当面メール、実務に入ってからは御社が指定するチャットツールで行います。費用は11月6日に村上社長へご案内した条件に準じ、対象者が決まった段階で正式なお見積りをお出しします。
+        </p>
+      </section>
+
+      <!-- 8 体制 -->
+      <section id="team">
+        <h2><span class="no">8</span>体制と役割（案）</h2>
+        <p class="lead">
+          御社側のご担当は、本日のお打合せでご相談のうえ決めさせてください。
+        </p>
+        <div class="team">
+          <div class="card">
+            <h3>御社グループ</h3>
+            <div class="role">
+              <div class="who">村上社長<br />（ほかグループの代表の方）</div>
+              <div class="what">
+                最初の利用者。「何が見えれば成功か」を決めていただく
+              </div>
+            </div>
+            <div class="role">
+              <div class="who">経営企画本部</div>
+              <div class="what">
+                窓口・全体の進行・KPIの定義・受入の判断。完成後の運用担当
+              </div>
+            </div>
+            <div class="role">
+              <div class="who">IT部門</div>
+              <div class="what">
+                IT審査・置き場所と権限の準備・セキュリティ要件のご提示
+              </div>
+            </div>
+            <div class="role">
+              <div class="who">事業企画本部</div>
+              <div class="what">事業側のKPI項目の確認・各事業会社との調整</div>
+            </div>
+            <div class="role">
+              <div class="who">各事業会社の管理部門</div>
+              <div class="what">
+                月次資料の提供（今ある資料を決まったフォルダに置くだけ）
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>株式会社コミクス</h3>
+            <div class="role">
+              <div class="who">代表取締役<br />鈴木 章裕</div>
+              <div class="what">
+                プロジェクトの責任者。経営の視点からKPIと画面の設計を主導
+              </div>
+            </div>
+            <div class="role">
+              <div class="who">CIO<br />橋本 剛</div>
+              <div class="what">
+                技術の責任者。構成・セキュリティ設計・実装・引き継ぎ研修を担当
+              </div>
+            </div>
+            <div class="okbox" style="margin-top: 14px">
+              <b>生成AI活用の支援実績 304社</b
+              >（2026年10月31日現在）。経営者向けの生成AI活用顧問として、代表とCIOの2名で伴走しています。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9 完成の基準 -->
+      <section id="accept">
+        <h2><span class="no">9</span>完成の基準（受入条件）</h2>
+        <p class="lead">
+          「何をもって完成とするか」を最初に合意し、3か月目の受入試験で1つずつ確認します。
+        </p>
+        <ol class="accept">
+          <li>対象の約9社のKPIを、1つの画面で確認できる</li>
+          <li>画面の数値が元資料と<b>全件一致</b>している（照合表を提出）</li>
+          <li>注意点の通知が、合意した基準どおりに出る（試験データで確認）</li>
+          <li>権限のない人には、対象外の会社の数値が見えない</li>
+          <li>
+            <b>コミクス不在で</b>、御社のご担当者だけで月次の更新を1回完了できる
+          </li>
+          <li>ソースコード・設計書・運用手順書の一式を引き渡している</li>
+        </ol>
+      </section>
+
+      <!-- 10 リスク -->
+      <section id="risk">
+        <h2><span class="no">10</span>起こりうることと、先回りの対策</h2>
+        <div class="tblwrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>起こりうること</th>
+                <th>影響</th>
+                <th>先回りの対策</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>各社からの資料の提供が遅れる</th>
+                <td>パイロット・展開の遅れ</td>
+                <td>
+                  準備段階で資料の所在と担当者を一覧にし、初回は経営企画本部経由でまとめてご依頼いただく
+                </td>
+              </tr>
+              <tr>
+                <th>資料の形や指標の定義が会社ごとに違う</th>
+                <td>数値が合わない</td>
+                <td>
+                  KPI項目定義書で計算式と取得元を先に合意し、パイロットで型を固めてから広げる
+                </td>
+              </tr>
+              <tr>
+                <th>IT審査に時間がかかる</th>
+                <td>着手の遅れ</td>
+                <td>
+                  審査用資料を先にお出しし、審査中もダミーデータで開発を進める
+                </td>
+              </tr>
+              <tr>
+                <th>海外の月次締めが遅い・通貨や期がずれる</th>
+                <td>比べる時点がずれる</td>
+                <td>
+                  画面に会社ごとの「データの時点」を表示。換算と期ずれのルールを定義書で固定
+                </td>
+              </tr>
+              <tr>
+                <th>ご担当者の異動</th>
+                <td>運用が止まる</td>
+                <td>運用手順書と引き継ぎ研修。運用のご担当は正副2名を推奨</td>
+              </tr>
+              <tr>
+                <th>グループの体制の変更</th>
+                <td>会社の区分が変わる</td>
+                <td>
+                  会社の一覧を設定として持たせ、統合・名称変更は設定の変更で対応
+                </td>
+              </tr>
+              <tr>
+                <th>AIのコメントの誤り</th>
+                <td>判断を誤るおそれ</td>
+                <td>
+                  AIは数値を作らない。コメントには根拠の数値と元資料の場所を必ず添える
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 11 本日 -->
+      <section id="today">
+        <h2><span class="no">11</span>本日決めたいことと、次回までのお願い</h2>
+        <div class="grid2 stack">
+          <div class="card">
+            <h3 style="margin-top: 0">本日決めたいこと</h3>
+            <ol class="decide">
+              <li>
+                最初の利用者<span
+                  >村上社長から始めるか、グループの他の代表の方も最初から含めるか</span
+                >
+              </li>
+              <li>
+                パイロットの2〜3社<span
+                  >国内1社＋海外1社を含めることを推奨</span
+                >
+              </li>
+              <li>
+                IT審査の窓口と進め方<span
+                  >御社のセキュリティチェックシートの有無、審査の流れと目安の期間</span
+                >
+              </li>
+              <li>
+                KPIの定義を進めるご担当<span
+                  >経営企画本部・事業企画本部のどなたにお願いするか</span
+                >
+              </li>
+              <li>
+                次回の日程<span
+                  >データの所在の整理（30分）とKPI定義の場（60分）</span
+                >
+              </li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3 style="margin-top: 0">次回までのお願い：データの所在の一覧</h3>
+            <p>
+              会社ごとに、いま経営数字がどの資料にあるかを、分かる範囲で教えてください。下の形で1社あたり数行あれば十分です。
+            </p>
+            <div class="tblwrap">
+              <table class="tbl" style="min-width: 600px; font-size: 16px">
+                <thead>
+                  <tr>
+                    <th>会社</th>
+                    <th>資料名</th>
+                    <th>形式</th>
+                    <th>置き場所</th>
+                    <th>更新・締め</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>（例）A社</td>
+                    <td>月次損益</td>
+                    <td>Excel</td>
+                    <td>経理の共有フォルダ</td>
+                    <td>毎月・翌月10営業日</td>
+                  </tr>
+                  <tr>
+                    <td>（例）A社</td>
+                    <td>営業月報</td>
+                    <td>PDF</td>
+                    <td>営業管理システム</td>
+                    <td>毎月・翌月5営業日</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note" style="margin-top: 10px">
+              御社のセキュリティチェックシートなど、IT審査で使う書式があれば、あわせてご共有ください。
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="fb"><i></i>株式会社コミクス（COMIX Inc.）</div>
+        <div>
+          このページは、2026年12月8日のお打合せ用にまとめた資料です。内容はお打合せを経て更新します。
+        </div>
+        <div>
+          このページは外部との通信を行いません（外部のフォント・解析用のタグは使用していません）。
+        </div>
+        <div style="margin-top: 8px; opacity: 0.8">© 2026 COMIX Inc.</div>
+      </div>
+    </footer>
+  </body>
+</html>
